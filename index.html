@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOCTURNE | 複合式餐酒館</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;0,900;1,900&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'Noto Sans TC', 'sans-serif'],
+                    },
+                    colors: {
+                        neon: {
+                            pink: '#ff00aa',
+                            blue: '#00f3ff',
+                            purple: '#8a2be2',
+                            dark: '#0a0a0c',
+                        }
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "linear-gradient(to bottom, rgba(10, 10, 12, 0.7), rgba(10, 10, 12, 1)), url('https://images.unsplash.com/photo-1566737236500-c8ac43014a67?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0a0c;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* 霓虹文字發光效果 */
+        .text-glow-pink {
+            text-shadow: 0 0 10px #ff00aa, 0 0 20px #ff00aa, 0 0 40px #ff00aa;
+        }
+        .text-glow-blue {
+            text-shadow: 0 0 10px #00f3ff, 0 0 20px #00f3ff, 0 0 40px #00f3ff;
+        }
+
+        /* 霓虹邊框與按鈕發光 */
+        .box-glow-pink {
+            box-shadow: 0 0 15px rgba(255, 0, 170, 0.5), inset 0 0 10px rgba(255, 0, 170, 0.3);
+            border: 1px solid #ff00aa;
+        }
+        .box-glow-pink:hover {
+            box-shadow: 0 0 25px rgba(255, 0, 170, 0.8), inset 0 0 15px rgba(255, 0, 170, 0.5);
+            background-color: rgba(255, 0, 170, 0.1);
+        }
+
+        .box-glow-blue {
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
+            border: 1px solid #00f3ff;
+        }
+        
+        /* 圖片容器 Hover 特效 (刺激消費慾望) */
+        .impulse-card {
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        .impulse-card img {
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .impulse-card:hover img {
+            transform: scale(1.1);
+        }
+        .impulse-card:hover .overlay {
+            opacity: 1;
+            background: linear-gradient(to top, rgba(255,0,170,0.8), transparent);
+        }
+
+        /* SVG 繪製與脈衝動畫 */
+        .svg-neon-path {
+            fill: none;
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawPath 2.5s cubic-bezier(0.65, 0, 0.35, 1) forwards, pulseGlow 2s infinite alternate 2.5s;
+        }
+        .svg-neon-pink { stroke: #ff00aa; }
+        .svg-neon-blue { stroke: #00f3ff; }
+
+        @keyframes drawPath {
+            to { stroke-dashoffset: 0; }
+        }
+
+        @keyframes pulseGlow {
+            0% { filter: drop-shadow(0 0 2px var(--stroke-color)) drop-shadow(0 0 5px var(--stroke-color)); opacity: 0.8; }
+            100% { filter: drop-shadow(0 0 5px var(--stroke-color)) drop-shadow(0 0 15px var(--stroke-color)) drop-shadow(0 0 30px var(--stroke-color)); opacity: 1; }
+        }
+
+        /* 導覽列滾動變色 */
+        .nav-scrolled {
+            background-color: rgba(10, 10, 12, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 0, 170, 0.3);
+        }
+    </style>
+</head>
+<body class="antialiased font-sans">
+
+    <!-- 導覽列 -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 px-6 md:px-12 flex justify-between items-center bg-transparent">
+        <a href="#" class="text-2xl md:text-3xl font-black tracking-widest text-white italic">
+            NOCTURNE<span class="text-neon-pink">.</span>
+        </a>
+        <div class="hidden md:flex space-x-8 text-sm font-bold tracking-wider">
+            <a href="#about" class="hover:text-neon-pink transition-colors">CONCEPT</a>
+            <a href="#menu" class="hover:text-neon-blue transition-colors">TASTE</a>
+            <a href="#vibe" class="hover:text-neon-pink transition-colors">VIBE</a>
+        </div>
+        <a href="#reserve" class="hidden md:block box-glow-pink px-6 py-2 rounded-full text-sm font-bold tracking-widest text-white transition-all">
+            BOOK NOW
+        </a>
+        <!-- 手機版選單按鈕 (裝飾用) -->
+        <button class="md:hidden text-neon-blue focus:outline-none">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+    </nav>
+
+    <!-- Hero 主視覺區 -->
+    <header class="relative w-full h-screen bg-hero-pattern bg-cover bg-center bg-no-repeat flex flex-col justify-center items-center text-center px-4">
+        
+        <!-- 動畫 SVG 霓虹調酒杯 -->
+        <div class="w-40 h-40 md:w-56 md:h-56 mb-8 relative">
+            <svg viewBox="0 0 100 100" class="w-full h-full overflow-visible">
+                <!-- 酒杯外框 (粉色) -->
+                <path class="svg-neon-path svg-neon-pink" style="--stroke-color: #ff00aa;" d="M 20 20 L 80 20 L 55 60 L 55 90 M 40 90 L 70 90 M 20 20 L 80 20" />
+                <!-- 吸管或裝飾 (藍色) -->
+                <path class="svg-neon-path svg-neon-blue" style="--stroke-color: #00f3ff; animation-delay: 0.5s;" d="M 70 10 L 50 45" />
+                <!-- 酒液波浪 (藍色) -->
+                <path class="svg-neon-path svg-neon-blue" style="--stroke-color: #00f3ff; animation-delay: 1s;" d="M 32 40 Q 50 30 68 40 L 55 60 L 45 60 Z" />
+            </svg>
+        </div>
+
+        <h1 class="text-5xl md:text-7xl lg:text-8xl font-black mb-4 tracking-tighter uppercase italic text-glow-pink">
+            Awaken <br class="md:hidden"/> The Night
+        </h1>
+        <p class="text-lg md:text-2xl font-bold text-gray-300 mb-10 tracking-widest max-w-2xl">
+            頂級私廚 ╳ 電音狂歡。釋放你對夜晚的所有渴望。
+        </p>
+        <a href="#menu" class="box-glow-blue px-10 py-4 rounded-full text-lg font-bold tracking-widest text-white hover:bg-neon-blue hover:text-black transition-all duration-300">
+            EXPLORE THE MENU
+        </a>
+        
+        <!-- 向下滾動提示 -->
+        <div class="absolute bottom-10 animate-bounce">
+            <svg class="w-6 h-6 text-neon-pink" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+        </div>
+    </header>
+
+    <!-- 概念介紹區 -->
+    <section id="about" class="py-24 px-6 md:px-12 max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-12">
+        <div class="w-full md:w-1/2 relative">
+            <div class="absolute -inset-4 border-2 border-neon-blue opacity-50 translate-x-4 translate-y-4 rounded-lg hidden md:block"></div>
+            <img src="https://images.unsplash.com/photo-1572116469696-31de0f17ce6d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="" class="relative z-10 w-full rounded-lg shadow-2xl object-cover h-[500px] grayscale hover:grayscale-0 transition-all duration-700">
+        </div>
+        <div class="w-full md:w-1/2 space-y-6">
+            <h2 class="text-neon-blue font-bold tracking-widest text-xl">THE CONCEPT</h2>
+            <h3 class="text-4xl md:text-5xl font-black text-white leading-tight">一半微醺，<br>一半狂熱。</h3>
+            <p class="text-gray-400 leading-relaxed text-lg">
+                NOCTURNE 打破傳統界線，將米其林等級的精緻料理，完美融入強烈節拍的夜店氛圍中。在這裡，晚餐不只是填飽肚子，而是一場味覺與聽覺的感官風暴。當夜幕低垂，霓虹亮起，準備好迎接城市中最野性的靈魂。
+            </p>
+            <div class="pt-4 flex gap-4">
+                <div class="border-l-4 border-neon-pink pl-4">
+                    <p class="text-2xl font-black text-white">18:00</p>
+                    <p class="text-sm text-neon-pink font-bold">FINE DINING</p>
+                </div>
+                <div class="border-l-4 border-neon-blue pl-4">
+                    <p class="text-2xl font-black text-white">22:00</p>
+                    <p class="text-sm text-neon-blue font-bold">CLUB VIBE</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 菜單/酒單 衝動消費區 -->
+    <section id="menu" class="py-24 bg-black relative">
+        <!-- 裝飾用背景光暈 -->
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-neon-pink rounded-full mix-blend-screen filter blur-[150px] opacity-20 pointer-events-none"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-neon-blue rounded-full mix-blend-screen filter blur-[150px] opacity-20 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-neon-pink font-bold tracking-widest text-xl mb-2">TASTE THE NIGHT</h2>
+                <h3 class="text-4xl md:text-6xl font-black text-white uppercase italic">Signature Picks</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 品項 1 -->
+                <div class="impulse-card group relative rounded-xl bg-gray-900 border border-gray-800">
+                    <div class="h-80 w-full overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="" class="w-full h-full object-cover">
+                        <div class="overlay absolute inset-0 opacity-0 transition-opacity duration-300 flex items-end p-6">
+                            <span class="box-glow-pink px-4 py-1 rounded-full text-white text-sm font-bold bg-black/50 backdrop-blur-sm">點擊查看</span>
+                        </div>
+                    </div>
+                    <div class="p-6 relative z-10 bg-gradient-to-t from-black to-transparent -mt-16">
+                        <div class="flex justify-between items-end mb-2">
+                            <h4 class="text-2xl font-black text-white">焰火熟成肋眼</h4>
+                            <span class="text-neon-pink font-bold text-xl">$1,280</span>
+                        </div>
+                        <p class="text-gray-400 text-sm">21天乾式熟成，佐黑松露紅酒醬汁，入口即化的極致奢華。</p>
+                    </div>
+                </div>
+
+                <!-- 品項 2 -->
+                <div class="impulse-card group relative rounded-xl bg-gray-900 border border-gray-800 md:-translate-y-8">
+                    <div class="h-80 w-full overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="" class="w-full h-full object-cover">
+                        <div class="overlay absolute inset-0 opacity-0 transition-opacity duration-300 flex items-end p-6">
+                            <span class="box-glow-blue px-4 py-1 rounded-full text-white text-sm font-bold bg-black/50 backdrop-blur-sm">點擊查看</span>
+                        </div>
+                    </div>
+                    <div class="p-6 relative z-10 bg-gradient-to-t from-black to-transparent -mt-16">
+                        <div class="flex justify-between items-end mb-2">
+                            <h4 class="text-2xl font-black text-white">賽博迷幻</h4>
+                            <span class="text-neon-blue font-bold text-xl">$450</span>
+                        </div>
+                        <p class="text-gray-400 text-sm">伏特加基底，藍柑橘與荔枝的狂野碰撞，自帶螢光視覺的派對必備。</p>
+                    </div>
+                </div>
+
+                <!-- 品項 3 -->
+                <div class="impulse-card group relative rounded-xl bg-gray-900 border border-gray-800">
+                    <div class="h-80 w-full overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1625937759400-3fb2e379761e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="" class="w-full h-full object-cover">
+                        <div class="overlay absolute inset-0 opacity-0 transition-opacity duration-300 flex items-end p-6">
+                            <span class="box-glow-pink px-4 py-1 rounded-full text-white text-sm font-bold bg-black/50 backdrop-blur-sm">點擊查看</span>
+                        </div>
+                    </div>
+                    <div class="p-6 relative z-10 bg-gradient-to-t from-black to-transparent -mt-16">
+                        <div class="flex justify-between items-end mb-2">
+                            <h4 class="text-2xl font-black text-white">深海夜曲</h4>
+                            <span class="text-neon-pink font-bold text-xl">$980</span>
+                        </div>
+                        <p class="text-gray-400 text-sm">北海道生食級干貝搭配頂級魚子醬，一口吞下整座海洋的鮮甜。</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="text-gray-300 hover:text-white border-b border-neon-blue pb-1 transition-colors uppercase tracking-widest text-sm font-bold">
+                    View Full Menu & Drinks
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 氛圍區 Gallery -->
+    <section id="vibe" class="py-24 px-4 overflow-hidden">
+        <div class="max-w-screen-2xl mx-auto">
+            <h2 class="text-center text-5xl md:text-7xl font-black text-white uppercase italic mb-12 opacity-80">
+                Immerse in the <span class="text-glow-blue">Beats</span>
+            </h2>
+            <!-- 不規則拼圖佈局 -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 auto-rows-[200px] md:auto-rows-[300px]">
+                <div class="col-span-2 row-span-2 rounded-xl overflow-hidden relative group">
+                    <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-8">
+                        <h3 class="text-3xl font-black text-white text-glow-pink">WEEKEND DJ SETS</h3>
+                    </div>
+                </div>
+                <div class="rounded-xl overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                </div>
+                <div class="rounded-xl overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                </div>
+                <div class="col-span-2 rounded-xl overflow-hidden group relative">
+                    <img src="https://images.unsplash.com/photo-1545128485-c400e7702796?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <span class="box-glow-blue px-6 py-2 rounded-full text-white font-bold tracking-widest">VIP LOUNGE</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 預約行動呼籲 (CTA) -->
+    <section id="reserve" class="py-24 relative bg-gray-900 border-t border-gray-800">
+        <div class="max-w-4xl mx-auto px-6 relative z-10 text-center">
+            <!-- SVG 動畫裝飾線 -->
+            <svg viewBox="0 0 400 50" class="w-full max-w-md mx-auto mb-8">
+                <path d="M 0 25 Q 100 0 200 25 T 400 25" fill="none" stroke="#ff00aa" stroke-width="2" class="svg-neon-path" style="--stroke-color: #ff00aa; animation-delay: 1.5s; stroke-dasharray: 500; stroke-dashoffset: 500;"></path>
+            </svg>
+
+            <h2 class="text-5xl md:text-6xl font-black text-white mb-6 uppercase">Claim Your <span class="text-neon-pink">Night</span></h2>
+            <p class="text-gray-400 mb-10 text-lg">極致的夜晚不等待猶豫的人。立即預訂您的專屬座位，體驗台北最狂熱的餐酒盛宴。</p>
+            
+            <form class="bg-black/50 p-8 md:p-12 rounded-2xl border border-gray-800 shadow-2xl backdrop-blur-md max-w-2xl mx-auto text-left">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-neon-blue text-sm font-bold mb-2 tracking-widest">DATE</label>
+                        <input type="date" class="w-full bg-gray-900 border border-gray-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:border-neon-blue focus:ring-1 focus:ring-neon-blue transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-neon-blue text-sm font-bold mb-2 tracking-widest">GUESTS</label>
+                        <select class="w-full bg-gray-900 border border-gray-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:border-neon-blue focus:ring-1 focus:ring-neon-blue transition-colors">
+                            <option>2 People</option>
+                            <option>3-4 People</option>
+                            <option>5-8 People</option>
+                            <option>VIP Box (8+)</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="button" class="w-full box-glow-pink bg-transparent hover:bg-neon-pink hover:text-black text-white font-black text-xl py-4 rounded-lg tracking-widest transition-all duration-300 transform hover:-translate-y-1">
+                    RESERVE NOW
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer class="bg-black py-12 border-t border-gray-900 text-center md:text-left">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+            <div>
+                <a href="#" class="text-3xl font-black tracking-widest text-white italic">
+                    NOCTURNE<span class="text-neon-pink">.</span>
+                </a>
+                <p class="text-gray-600 text-sm mt-2">Dine in style. Party in wild.</p>
+            </div>
+            <div class="text-gray-400 text-sm space-y-2">
+                <p><strong class="text-white">ADDRESS:</strong> 台北市信義區松壽路 X 號</p>
+                <p><strong class="text-white">HOURS:</strong> WED - SUN | 18:00 - 03:00</p>
+                <p><strong class="text-white">TEL:</strong> +886 2 8888 9999</p>
+            </div>
+            <div class="flex justify-center md:justify-end space-x-6">
+                <!-- 社群圖示 (純CSS繪製) -->
+                <a href="#" class="w-10 h-10 rounded-full border border-gray-700 flex items-center justify-center hover:border-neon-blue hover:text-neon-blue transition-colors text-gray-400">
+                    <span class="font-bold">IG</span>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full border border-gray-700 flex items-center justify-center hover:border-neon-pink hover:text-neon-pink transition-colors text-gray-400">
+                    <span class="font-bold">FB</span>
+                </a>
+            </div>
+        </div>
+        <div class="text-center text-gray-700 text-xs mt-12">
+            &copy; 2026 NOCTURNE BISTRO & CLUB. All rights reserved. 喝酒不開車，安全有保障。
+        </div>
+    </footer>
+
+    <!-- 捲動監聽腳本 -->
+    <script>
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+                navbar.classList.remove('py-4');
+                navbar.classList.add('py-2');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+                navbar.classList.add('py-4');
+                navbar.classList.remove('py-2');
+            }
+        });
+    </script>
+</body>
+</html>
